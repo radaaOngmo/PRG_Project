@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Dashboard - Smart Rides</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <style>
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+    }
+    .tab-button {
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    .tab-button.active {
+      border-bottom-color: #007bff;
+      color: #007bff;
+      font-weight: bold;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    
+    .btn-accept { background: #28a745; color: white; }
+    .btn-confirm { background: #007bff; color: white; }
+    .btn-start { background: #ffc107; color: black; }
+    .btn-complete { background: #28a745; color: white; }
+    
+    .btn-accept, .btn-confirm, .btn-start, .btn-complete {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 2px;
+    }
+    
+    .completed-text { color: #28a745; font-weight: bold; }
+    .no-action { color: #6c757d; }
+    
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+    .status-badge.available { background: #d4edda; color: #155724; }
+    .status-badge.accepted { background: #cce5ff; color: #004085; }
+    .status-badge.confirmed { background: #fff3cd; color: #856404; }
+    .status-badge.in_progress { background: #d1ecf1; color: #0c5460; }
+    .status-badge.completed { background: #d4edda; color: #155724; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Driver Dashboard</h1>
+    <button id="logoutBtn" class="btn-logout">Logout</button>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button id="tab-available" class="tab-button active">Available Rides</button>
+      <button id="tab-accepted" class="tab-button">My Accepted Rides</button>
+    </div>
+
+    <!-- Available Rides Tab -->
+    <div id="availableTab" class="tab-content active">
+      <section class="booking-list">
+        <h2>Available Rides - Accept Any Ride</h2>
+        <table id="availableBookings">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student Email</th>
+              <th>Pickup</th>
+              <th>Drop</th>
+              <th>Distance</th>
+              <th>Fare</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Accepted Rides Tab -->
+    <div id="acceptedTab" class="tab-content">
+      <section class="booking-list">
+        <h2>My Accepted Rides</h2>
+        <table id="acceptedBookings">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student Email</th>
+              <th>Pickup</th>
+              <th>Drop</th>
+              <th>Distance</th>
+              <th>Fare</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/driver.js"></script>  
+</body>
+</html>

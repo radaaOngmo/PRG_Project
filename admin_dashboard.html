@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Smart Rides</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <style>
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+    .status-badge.available { background: #d4edda; color: #155724; }
+    .status-badge.accepted { background: #cce5ff; color: #004085; }
+    .status-badge.confirmed { background: #fff3cd; color: #856404; }
+    .status-badge.in_progress { background: #d1ecf1; color: #0c5460; }
+    .status-badge.completed { background: #d4edda; color: #155724; }
+    .status-badge.cancelled { background: #f8d7da; color: #721c24; }
+    
+    /* Table responsive styles */
+    .booking-list {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      min-width: 800px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn" class="btn-logout">Logout</button>
+  </header>
+
+  <main>
+    <section class="booking-list">
+      <h2>All Bookings Overview</h2>
+      <p><strong>View Only:</strong> See which students booked and which drivers accepted</p>
+      <table id="bookingTable">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Pickup</th>
+            <th>Drop</th>
+            <th>Driver</th>
+            <th>Distance</th>
+            <th>Fare</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

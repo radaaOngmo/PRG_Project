@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Rides</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f5f7fa;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: bold;
+      color: #0059c9;
+      letter-spacing: 1px;
+    }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #0059c9;
+    }
+    .landing {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #0077ff, #33bbff);
+      color: white;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    .landing h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+    .landing p {
+      font-size: 18px;
+      max-width: 500px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 14px 28px;
+      background: white;
+      color: #0077ff;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #eaf5ff;
+      transform: translateY(-3px);
+    }
+    .features {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .feature-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .feature-box h3 {
+      color: #0077ff;
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ffffff;
+      color: #333;
+      margin-top: 40px;
+      border-top: 1px solid #e6e6e6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Rides</h1>
+    <nav>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <section class="landing">
+    <h2>Your Journey, Smarter.</h2>
+    <p>Book safe, fast, and reliable rides across Samtse with just a few clicks.</p>
+    <a href="register.html" class="btn">Get Started</a>
+  </section>
+
+  <section class="features">
+    <div class="feature-box">
+      <h3>🚕 Fast Booking</h3>
+      <p>Book a taxi instantly without waiting in long queues.</p>
+    </div>
+    <div class="feature-box">
+      <h3>🛡 Safe & Secure</h3>
+      <p>Verified drivers and secure trip tracking for peace of mind.</p>
+    </div>
+    <div class="feature-box">
+      <h3>💸 Affordable Fares</h3>
+      <p>Transparent pricing based on distance — no hidden charges.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Smart Rides. All rights reserved.
+  </footer>
+</body>
+</html>

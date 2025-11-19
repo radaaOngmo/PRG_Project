@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Ride</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      width: 90%;
+      max-width: 450px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0077ff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    .success {
+      color: green;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .overlay-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .overlay-content h3 {
+      margin-bottom: 15px;
+    }
+    .overlay-content p {
+      margin: 8px 0;
+    }
+    .overlay-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .overlay-buttons button {
+      width: 45%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Book a Ride</h2>
+    <p id="bookingSuccess" class="success"></p>
+    <p id="bookingError" class="error"></p>
+    <form id="bookingForm">
+      <label for="pickupLocation">Pickup Location</label>
+      <input type="text" id="pickupLocation" placeholder="Enter pickup point">
+      <label for="dropLocation">Drop Location</label>
+      <input type="text" id="dropLocation" placeholder="Enter drop point">
+      <label for="distanceKm">Distance (km)</label>
+      <input type="number" id="distanceKm" placeholder="Enter distance in km">
+      <button type="submit">Book Ride</button>
+    </form>
+  </div>
+
+  <div class="overlay" id="bookingOverlay">
+    <div class="overlay-content">
+      <h3>Confirm Your Booking</h3>
+      <p><strong>Pickup:</strong> <span id="confirmPickup"></span></p>
+      <p><strong>Drop:</strong> <span id="confirmDrop"></span></p>
+      <p><strong>Distance:</strong> <span id="confirmDistance"></span> km</p>
+      <div class="overlay-buttons">
+        <button id="confirmBtn">Confirm</button>
+        <button id="cancelBtn" style="background: #ccc; color: #333;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/booking.js"></script>
+  <script>
+    const overlay = document.getElementById("bookingOverlay");
+    const confirmPickup = document.getElementById("confirmPickup");
+    const confirmDrop = document.getElementById("confirmDrop");
+    const confirmDistance = document.getElementById("confirmDistance");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const bookingFormEl = document.getElementById("bookingForm");
+
+    bookingFormEl.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const pickup = document.getElementById("pickupLocation").value.trim();
+      const drop = document.getElementById("dropLocation").value.trim();
+      const distance = document.getElementById("distanceKm").value;
+
+      if (!pickup || !drop || !distance || distance <= 0) {
+        document.getElementById("bookingError").innerText = "Please fill in all fields with valid values.";
+        return;
+      }
+
+      confirmPickup.innerText = pickup;
+      confirmDrop.innerText = drop;
+      confirmDistance.innerText = distance;
+      overlay.style.display = "flex";
+    });
+
+    cancelBtn.addEventListener("click", function() {
+      overlay.style.display = "none";
+    });
+
+    confirmBtn.addEventListener("click", async function() {
+      overlay.style.display = "none";
+      bookingFormEl.removeEventListener("submit", arguments.callee);
+      bookingFormEl.dispatchEvent(new Event("submit"));
+    });
+  </script>
+</body>
+</html>
